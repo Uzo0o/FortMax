@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://bge86hwjkbxu7"]
+
+[ext_resource type="Script" uid="uid://cbek6nimvloq8" path="res://Scripts/player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://t3ucf4uijr61" path="res://Assets/Sprites/character_squarePurple.png" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://slp56qmabmoa" path="res://Assets/Sprites/character_handPurple.png" id="3_gntrk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kyqiw"]
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gntrk"]
+size = Vector2(76, 124)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gntrk"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:scale")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AimPivot:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:current_color_index")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:current_weapon_name")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath(".:health")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+
+[node name="PlayerToken" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_kyqiw")
+lock_rotation = true
+script = ExtResource("1_kyqiw")
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rpqav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_gntrk")
+
+[node name="AimPivot" type="Node2D" parent="."]
+
+[node name="WeaponSprite" type="Sprite2D" parent="AimPivot"]
+position = Vector2(40, 0)
+
+[node name="LeftHand" type="Sprite2D" parent="AimPivot"]
+position = Vector2(40, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_gntrk")
+
+[node name="RightHand" type="Sprite2D" parent="AimPivot"]
+position = Vector2(-40, 15)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_gntrk")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_gntrk")

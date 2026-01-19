@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://df0gdumce527h"]
+
+[ext_resource type="Script" uid="uid://dcmff745a3xhh" path="res://Scripts/ProjectileSpear.gd" id="1_bt5ff"]
+[ext_resource type="Texture2D" uid="uid://jc6xr6ua1yja" path="res://Assets/Sprites/item_spear.png" id="2_eervv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tupjb"]
+size = Vector2(115, 13)
+
+[node name="ProjectileSpear" type="RigidBody2D"]
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_bt5ff")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_eervv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_tupjb")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,117 @@
+[gd_scene load_steps=3 format=3 uid="uid://ci0ehlmtdrlmd"]
+
+[ext_resource type="Script" uid="uid://griamlvuwrq6" path="res://Scripts/GameUI.gd" id="1_tyage"]
+[ext_resource type="FontFile" uid="uid://ne377sw186nh" path="res://Assets/Fonts/Kenney Future.ttf" id="2_37hul"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1_tyage")
+
+[node name="BuildingHUD" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnFinishBuild" type="Button" parent="BuildingHUD"]
+layout_mode = 0
+offset_left = 837.0
+offset_top = 633.0
+offset_right = 1210.0
+offset_bottom = 702.0
+theme_override_font_sizes/font_size = 44
+text = "FINISH BUILDING"
+
+[node name="LoadoutScreen" type="Panel" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LoadoutScreen"]
+layout_mode = 0
+offset_top = 122.0
+offset_right = 400.0
+offset_bottom = 188.0
+
+[node name="BtnSpear" type="Button" parent="LoadoutScreen/HBoxContainer"]
+layout_mode = 2
+text = "SPEAR"
+
+[node name="BtnPistol" type="Button" parent="LoadoutScreen/HBoxContainer"]
+layout_mode = 2
+text = "PISTOL"
+
+[node name="TeamSelectScreen" type="Panel" parent="."]
+anchors_preset = -1
+anchor_left = 0.24800001
+anchor_top = 0.24800001
+anchor_right = 0.763
+anchor_bottom = 0.75900006
+offset_left = -0.5684204
+offset_top = -0.32902527
+offset_right = -26.80835
+offset_bottom = -10.073059
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftTeamPanel" type="VBoxContainer" parent="TeamSelectScreen"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 350.0
+
+[node name="Label" type="Label" parent="TeamSelectScreen/LeftTeamPanel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_37hul")
+theme_override_font_sizes/font_size = 26
+text = "TEAM LEFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ListLeft" type="VBoxContainer" parent="TeamSelectScreen/LeftTeamPanel"]
+layout_mode = 2
+
+[node name="BtnJoinLeft" type="Button" parent="TeamSelectScreen/LeftTeamPanel"]
+layout_mode = 2
+text = "JOIN"
+
+[node name="RightTeamPanel" type="VBoxContainer" parent="TeamSelectScreen"]
+layout_mode = 0
+offset_left = 300.0004
+offset_top = -0.26298904
+offset_right = 600.00037
+offset_bottom = 349.737
+
+[node name="Label" type="Label" parent="TeamSelectScreen/RightTeamPanel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_37hul")
+theme_override_font_sizes/font_size = 26
+text = "TEAM RIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ListRight" type="VBoxContainer" parent="TeamSelectScreen/RightTeamPanel"]
+layout_mode = 2
+
+[node name="BtnJoinRight" type="Button" parent="TeamSelectScreen/RightTeamPanel"]
+layout_mode = 2
+text = "JOIN"
+
+[node name="BtnStartGame" type="Button" parent="TeamSelectScreen"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 360.0
+offset_right = 400.0
+offset_bottom = 435.0
+text = "START GAME"

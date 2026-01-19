@@ -1,0 +1,27 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Fort Max"
+config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.8680571, 0.15587133, 0.70309, 1)
+config/icon="res://icon.svg"
+
+[autoload]
+
+NetworkManager="*res://Scripts/NetworkManager.gd"
+GameData="*res://Scripts/GameData.gd"
+GameManager="*res://Scripts/GameManager.gd"
+
+[display]
+
+window/size/viewport_width=1216
+window/size/viewport_height=704

@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3 uid="uid://clfqacnr7ttfj"]
+
+[ext_resource type="Texture2D" uid="uid://cmax1gw78ykos" path="res://Assets/Ui/Green/Double/button_rectangle_depth_gradient.png" id="1_6pedr"]
+[ext_resource type="Script" uid="uid://c56dris3h4btm" path="res://Scripts/Menu.gd" id="1_wfhf6"]
+[ext_resource type="FontFile" uid="uid://ne377sw186nh" path="res://Assets/Fonts/Kenney Future.ttf" id="2_syfuq"]
+[ext_resource type="Texture2D" uid="uid://dfwjroxeeel35" path="res://Assets/Ui/Blue/Double/button_square_depth_flat.png" id="3_s2c3o"]
+[ext_resource type="StyleBox" uid="uid://bdhb78ta5e5ak" path="res://Styles/ButtonPressed.tres" id="4_ma218"]
+[ext_resource type="StyleBox" uid="uid://xpyqre6japaf" path="res://Styles/ButtonNormal.tres" id="5_idohh"]
+[ext_resource type="Texture2D" uid="uid://csc5vp7jmkos" path="res://Assets/Ui/Green/Double/button_square_depth_border.png" id="6_idohh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_idohh"]
+texture = ExtResource("3_s2c3o")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+region_rect = Rect2(0, 0, 128, 128)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3jcrr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wfhf6"]
+texture = ExtResource("6_idohh")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+region_rect = Rect2(0, 0, 128, 128)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aobxe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ab40c"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchor_right = 0.989
+anchor_bottom = 0.919
+offset_left = 4.0
+offset_top = -47.0
+offset_right = 18.079956
+offset_bottom = 11.320007
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wfhf6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0660001
+offset_left = -4.0
+offset_top = 47.0
+offset_right = -4.0
+offset_bottom = -0.52008057
+color = Color(0.8521243, 0.279577, 0.37847143, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(626, 248)
+scale = Vector2(2.453125, 2.453125)
+texture = ExtResource("1_6pedr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.128
+anchor_top = 0.19000001
+anchor_right = 0.906
+anchor_bottom = 0.47800002
+offset_left = 14.668777
+offset_top = 4.199997
+offset_right = -62.52478
+offset_bottom = -12.3160095
+theme_override_fonts/normal_font = ExtResource("2_syfuq")
+theme_override_font_sizes/normal_font_size = 121
+text = "Fort Max"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Host Game" type="Button" parent="."]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 431.0
+offset_right = 805.087
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("2_syfuq")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_idohh")
+theme_override_styles/pressed = ExtResource("4_ma218")
+theme_override_styles/hover = ExtResource("5_idohh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3jcrr")
+text = "Host Game"
+
+[node name="Join Game" type="Button" parent="."]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 563.0
+offset_right = 806.17395
+offset_bottom = 685.0
+theme_override_fonts/font = ExtResource("2_syfuq")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_idohh")
+theme_override_styles/pressed = ExtResource("4_ma218")
+theme_override_styles/hover = ExtResource("5_idohh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3jcrr")
+text = "Join Game
+"
+
+[node name="IpInput" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 430.0
+offset_right = 352.94354
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
+theme_override_fonts/font = ExtResource("2_syfuq")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_wfhf6")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_aobxe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ab40c")
+placeholder_text = "Ip Goes Here"
+
+[node name="UsernameInput" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 527.0
+offset_right = 352.94354
+offset_bottom = 601.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
+theme_override_fonts/font = ExtResource("2_syfuq")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_wfhf6")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_aobxe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ab40c")
+placeholder_text = "Username:"

@@ -1,0 +1,22 @@
+.import/
+.export/
+.export_presets.cfg
+
+# Mono / C# (if used)
+.mono/
+data_*/
+*.csproj
+*.sln
+
+# Builds
+builds/
+bin/
+
+# OS / IDE junk
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+
+Assets/
